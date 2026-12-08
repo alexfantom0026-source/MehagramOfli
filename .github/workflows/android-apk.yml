@@ -39,8 +39,19 @@ jobs:
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" --no-daemon assembleDebug
 
+            - name: Find and copy APK
+        run: |
+          APK_PATH=$(find project -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK_PATH" ]; then
+            echo "APK не найден!"
+            exit 1
+          fi
+          cp "$APK_PATH" Mehagram.apk
+          ls -lh Mehagram.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Mehagram-APK
-          path: path: Mehagram.apk
+          path: Mehagram.apk
+          if-no-files-found: error
